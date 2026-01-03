@@ -1,0 +1,331 @@
+/* ========================================
+   СТИЛИ ТАБЛИЦ
+   ======================================== */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family-main);
+}
+
+.data-table * {
+    font-family: var(--font-family-main);
+}
+
+.data-table thead {
+    background-color: var(--color-bg-hover);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data-table th {
+    padding: var(--spacing-md);
+    text-align: center;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    border-bottom: 2px solid var(--color-border);
+    white-space: nowrap;
+    font-family: var(--font-family-main);
+}
+
+/* Скрытие столбцов */
+.data-table th.hidden-column,
+.data-table td.hidden-column {
+    display: none;
+}
+
+.data-table .header-commission.hidden-column,
+.data-table .column-commission.hidden-column,
+.data-table .header-withdraw.hidden-column,
+.data-table .column-withdraw.hidden-column,
+.data-table .header-tax.hidden-column,
+.data-table .column-tax.hidden-column {
+    display: none;
+}
+
+.data-table tbody tr {
+    transition: background-color var(--transition-fast);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.data-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.data-table td {
+    padding: var(--spacing-md);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* Нумерация */
+.data-table td:first-child {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+}
+
+/* Финансовые ячейки */
+.data-table .amount {
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-main);
+}
+
+.data-table .amount.positive {
+    color: var(--color-success);
+}
+
+.data-table .amount.negative {
+    color: var(--color-danger);
+}
+
+/* Бейджи статусов */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    font-family: var(--font-family-main);
+}
+
+.badge.success {
+    background-color: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.badge.danger {
+    background-color: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.badge.warning {
+    background-color: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.badge.info {
+    background-color: var(--color-info-light);
+    color: var(--color-info);
+}
+
+/* Кнопки действий в таблице */
+.table-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.table-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border);
+    background-color: transparent;
+    border-radius: var(--border-radius-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.table-action-btn:hover {
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-primary);
+}
+
+.table-action-btn.edit:hover {
+    background-color: var(--color-info-light);
+    border-color: var(--color-info);
+    color: var(--color-info);
+}
+
+.table-action-btn.delete:hover {
+    background-color: var(--color-danger-light);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.table-action-btn.copy-service:hover,
+.table-action-btn.copy-cost:hover {
+    background-color: var(--color-info-light);
+    border-color: var(--color-info);
+    color: var(--color-info);
+}
+
+.table-action-btn.toggle-receipt {
+    background-color: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.table-action-btn.toggle-receipt:hover {
+    background-color: var(--color-success-light);
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.table-action-btn.toggle-receipt.receipt-active {
+    background-color: var(--color-success-light);
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+.table-action-btn.toggle-receipt.receipt-active:hover {
+    background-color: var(--color-danger-light);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+
+.table-action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Чекбокс в таблице */
+.table-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--color-primary);
+}
+
+/* Адаптивная таблица для мобильных */
+@media (max-width: 1024px) {
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .data-table {
+        min-width: 1000px;
+    }
+}
+
+/* Альтернативный вид таблицы для маленьких экранов */
+@media (max-width: 768px) {
+    .data-table.responsive {
+        min-width: 100%;
+    }
+    
+    .data-table.responsive thead {
+        display: none;
+    }
+    
+    .data-table.responsive tbody tr {
+        display: block;
+        margin-bottom: var(--spacing-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--border-radius-md);
+        padding: var(--spacing-md);
+    }
+    
+    .data-table.responsive tbody tr:last-child {
+        margin-bottom: 0;
+    }
+    
+    .data-table.responsive td {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+    
+    .data-table.responsive td:last-child {
+        border-bottom: none;
+    }
+    
+    .data-table.responsive td::before {
+        content: attr(data-label);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-secondary);
+    }
+}
+
+/* Выделение строк */
+.data-table tbody tr.selected {
+    background-color: var(--color-primary-light);
+}
+
+/* Сортировка колонок */
+.data-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: var(--spacing-xl);
+}
+
+.data-table th.sortable:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.data-table th.sortable::after {
+    content: '⇅';
+    position: absolute;
+    right: var(--spacing-md);
+    opacity: 0.3;
+    font-size: var(--font-size-sm);
+}
+
+.data-table th.sortable.asc::after {
+    content: '↑';
+    opacity: 1;
+}
+
+.data-table th.sortable.desc::after {
+    content: '↓';
+    opacity: 1;
+}
+
+/* Загрузка таблицы */
+.table-loading {
+    position: relative;
+}
+
+.table-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Фиксированная ширина для некоторых колонок */
+.data-table .col-date {
+    width: 120px;
+}
+
+.data-table .col-amount {
+    width: 120px;
+    text-align: right;
+}
+
+.data-table .col-actions {
+    width: 100px;
+    text-align: center;
+}
+
+.data-table .col-checkbox {
+    width: 50px;
+    text-align: center;
+}

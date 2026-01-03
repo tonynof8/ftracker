@@ -1,0 +1,142 @@
+{
+  "theme": "light",
+  "currency": "₽",
+  "sources": [
+    {
+      "name": "KWORK",
+      "commission": 3.0
+    },
+    {
+      "name": "DNET",
+      "commission": 3.0
+    },
+    {
+      "name": "DIRECT",
+      "commission": 0.0
+    },
+    {
+      "name": "OTHER",
+      "commission": 0.0
+    }
+  ],
+  "types": [
+    "ФЛ",
+    "ЮЛ"
+  ],
+  "services": [
+    "Озвучивание текста RU",
+    "Озвучивание текста EN",
+    "Озвучивание видео RU",
+    "Озвучивание видео EN",
+    "Перевод текста RU-EN",
+    "Перевод текста EN-RU",
+    "Обработка звука",
+    "Обработка фото",
+    "Графический дизайн",
+    "Монтаж видео",
+    "Монтаж видео и озвучивание RU",
+    "Монтаж видео и озвучивание EN",
+    "Перевод и озвучивание видео RU",
+    "Перевод и озвучивание видео EN",
+    "Перевод и озвучивание текста RU",
+    "Перевод и озвучивание текста EN"
+  ],
+  "expense_categories": [
+    "Магазин",
+    "Фастфуд",
+    "Дом",
+    "М-плейс",
+    "Аптеки",
+    "Зоо",
+    "ЖКХ",
+    "Связь",
+    "Авто",
+    "Одежда",
+    "Прочее"
+  ],
+  "self_employed_limit": 2400000,
+  "self_employed_url": "https://lknpd.nalog.ru/",
+  "usd_rate": 78.23,
+  "usdt_rate": 78.23,
+  "debug_mode": false,
+  "window_settings": {
+    "width": 1600,
+    "height": 910,
+    "resizable": true,
+    "frameless": true
+  },
+  "savings_accounts": [
+    {
+      "id": "317769c3-72ef-4f58-9a92-a4fad7bd024a",
+      "name": "НАЛИЧНЫЕ",
+      "tag": "РУБЛИ",
+      "currency": "RUB",
+      "gradient": "yellow",
+      "commission": 0.0,
+      "amount": 450000.0
+    },
+    {
+      "id": "014b3ff6-4163-4f38-a11d-aafc83bc95f7",
+      "name": "НАЛИЧНЫЕ",
+      "tag": "ДОЛЛАРЫ",
+      "currency": "USD",
+      "gradient": "green",
+      "commission": 0.0,
+      "amount": 300.0
+    },
+    {
+      "id": "d8f678d4-dedc-40d8-80de-b5b33eec0787",
+      "name": "КРИПТОВАЛЮТА",
+      "tag": "BEP-20",
+      "currency": "USDT",
+      "gradient": "red",
+      "commission": 0.0,
+      "amount": 0.0
+    },
+    {
+      "id": "16dab63a-9331-492c-a1a5-1a37bc131fa3",
+      "name": "KWORK",
+      "tag": "ФРИЛАНС",
+      "currency": "RUB",
+      "gradient": "orange",
+      "commission": 3.0,
+      "amount": 22784.0
+    },
+    {
+      "id": "a4a417bc-4f0d-44e6-a0e6-da8cc2be444c",
+      "name": "DIKTOROV.NET",
+      "tag": "ФРИЛАНС",
+      "currency": "RUB",
+      "gradient": "indigo",
+      "commission": 3.0,
+      "amount": 0.0
+    },
+    {
+      "id": "d2b3ecbc-4c81-45e9-823c-7519c583c8c9",
+      "name": "OZON",
+      "tag": "БАНК",
+      "currency": "RUB",
+      "gradient": "solid:#045dfd",
+      "commission": 0.0,
+      "amount": 1010.31
+    },
+    {
+      "id": "a7a9b548-d87c-4f43-b83a-016cf26fae37",
+      "name": "ПСБ",
+      "tag": "БАНК",
+      "currency": "RUB",
+      "gradient": "teal",
+      "commission": 0.0,
+      "amount": 407.46
+    },
+    {
+      "id": "fb512026-9e28-4748-8241-4b548f1a6acf",
+      "name": "ВТБ",
+      "tag": "БАНК",
+      "currency": "RUB",
+      "gradient": "blue",
+      "commission": 0.0,
+      "amount": 63261.06
+    }
+  ]
+}
