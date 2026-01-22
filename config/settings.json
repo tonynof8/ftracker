@@ -3,20 +3,16 @@
   "currency": "₽",
   "sources": [
     {
+      "name": "DIRECT",
+      "commission": 0
+    },
+    {
       "name": "KWORK",
-      "commission": 3.0
+      "commission": 3
     },
     {
       "name": "DNET",
-      "commission": 3.0
-    },
-    {
-      "name": "DIRECT",
-      "commission": 0.0
-    },
-    {
-      "name": "OTHER",
-      "commission": 0.0
+      "commission": 3
     }
   ],
   "types": [
@@ -100,7 +96,7 @@
       "currency": "RUB",
       "gradient": "orange",
       "commission": 3.0,
-      "amount": 22784.0
+      "amount": 14704.0
     },
     {
       "id": "a4a417bc-4f0d-44e6-a0e6-da8cc2be444c",
@@ -118,7 +114,7 @@
       "currency": "RUB",
       "gradient": "solid:#045dfd",
       "commission": 0.0,
-      "amount": 1010.31
+      "amount": 33264.52
     },
     {
       "id": "a7a9b548-d87c-4f43-b83a-016cf26fae37",
@@ -127,7 +123,7 @@
       "currency": "RUB",
       "gradient": "teal",
       "commission": 0.0,
-      "amount": 407.46
+      "amount": 41952.1
     },
     {
       "id": "fb512026-9e28-4748-8241-4b548f1a6acf",
@@ -136,7 +132,7 @@
       "currency": "RUB",
       "gradient": "blue",
       "commission": 0.0,
-      "amount": 63261.06
+      "amount": 63992.0
     }
   ]
 }

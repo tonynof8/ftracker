@@ -875,9 +875,7 @@ class FinanceAPI:
             # Итоги
             if data:
                 total_row = len(data) + 2
-                ws.cell(row=total_row, column=1, value="ИТОГО:")
-                ws.cell(row=total_row, column=1).font = Font(bold=True)
-                
+                ws.cell(row=total_row, column=6, value="ИТОГО:")
                 ws.cell(row=total_row, column=7, value=sum(item.get('cost', 0) for item in data))
                 ws.cell(row=total_row, column=8, value=sum(item.get('income', 0) for item in data))
                 ws.cell(row=total_row, column=9, value=sum(item.get('bonus', 0) for item in data))
@@ -885,7 +883,7 @@ class FinanceAPI:
                 ws.cell(row=total_row, column=11, value=sum(item.get('withdraw', 0) for item in data))
                 ws.cell(row=total_row, column=12, value=sum(item.get('tax', 0) for item in data))
                 
-                for col in range(7, 13):
+                for col in range(6, 13):
                     ws.cell(row=total_row, column=col).font = Font(bold=True)
             
             # Автоширина столбцов

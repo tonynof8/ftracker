@@ -140,10 +140,26 @@ function calculateSelfEmployedStats(incomeData) {
     const remaining = selfEmployedLimit - totalEarned;
     const average = monthsWithIncome > 0 ? totalEarned / monthsWithIncome : 0;
     
-    // План на месяц: (Лимит - Заработано) / кол-во оставшихся месяцев (включая текущий)
+    // План на месяц
     const currentMonth = new Date().getMonth() + 1; // 1-12
     const remainingMonths = 12 - currentMonth + 1; // Текущий + оставшиеся
-    const plan = remainingMonths > 0 ? remaining / remainingMonths : remaining;
+    
+    let plan;
+    
+    // Если январь (месяц = 1), то план всегда 200000
+    if (currentMonth === 1) {
+        // Вариант 1: Фиксированный план на январь
+        plan = selfEmployedLimit / 12; // = 200000
+        
+        // Или вариант 2: С учетом уже заработанного в январе
+        // const earnedThisMonth = monthlyData[`${currentYear}-01`].income || 0;
+        // plan = (selfEmployedLimit / 12) - earnedThisMonth;
+    } else {
+        // Для других месяцев: распределяем оставшийся лимит
+        plan = remainingMonths > 0 ? 
+            remaining / remainingMonths : 
+            remaining;
+    }
     
     // Обновляем UI
     document.getElementById('selfemployedEarned').textContent = formatCurrency(totalEarned);

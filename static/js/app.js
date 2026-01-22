@@ -731,18 +731,18 @@ function renderIncomeTable(data, saveToCache = true) {
         const dateB = new Date(b.date);
         
         if (dateA.getTime() !== dateB.getTime()) {
-            return dateA - dateB; // Старые даты вверху
+            return dateB - dateA; // Новые даты сверху
         }
         
         // 2. Если даты одинаковые - сортируем по времени создания
-        return (a.id || 0) - (b.id || 0); // Старые записи вверху
+        return (b.id || 0) - (a.id || 0);
     });
     
     sortedData.forEach((item, index) => {
         const row = document.createElement('tr');
         row.setAttribute('data-id', item.id || index);
         row.innerHTML = `
-            <td>${index + 1}</td>
+            <td>${sortedData.length - index}</td>
             <td>${formatDate(item.date)}</td>
             <td>${escapeHtml(item.client)}</td>
             <td>${escapeHtml(item.type)}</td>
@@ -994,6 +994,20 @@ function renderExpenseTable(data, saveToCache = true) {
         return;
     }
     
+    // Сортируем данные по дате (старые вверху - хронологический порядок)
+    const sortedData = [...data].sort((a, b) => {
+        // Сортировка по дате (старые даты вверху)
+        const dateA = new Date(a.date);
+        const dateB = new Date(b.date);
+            
+        if (dateA.getTime() !== dateB.getTime()) {
+            return dateB - dateA; // Новые даты сверху
+        }
+            
+        // Если даты одинаковые - сортируем по времени создания (ID)
+        return (b.id || 0) - (a.id || 0);
+    });
+    
     // Получаем актуальные категории из конфигурации
     if (typeof pywebview !== 'undefined') {
         pywebview.api.get_config().then(config => {
@@ -1025,7 +1039,7 @@ function renderExpenseTable(data, saveToCache = true) {
                 `;
             } else {
                 // Отрисовка данных расходов
-                data.forEach((item, index) => {
+                sortedData.forEach((item, index) => {  // Изменено: data -> sortedData
                     const row = document.createElement('tr');
                     
                     let html = `
@@ -1894,7 +1908,21 @@ function filterExpenseData() {
     // Сохраняем отфильтрованные данные для экспорта
     window.filteredExpenseData = filteredData;
     
-    renderExpenseTable(filteredData, false);
+    // Добавляем сортировку отфильтрованных данных
+    const sortedFilteredData = [...filteredData].sort((a, b) => {
+        // Сортировка по дате (старые даты вверху)
+        const dateA = new Date(a.date);
+        const dateB = new Date(b.date);
+            
+        if (dateA.getTime() !== dateB.getTime()) {
+            return dateB - dateA; // Новые даты сверху
+        }
+            
+        // Если даты одинаковые - сортируем по времени создания (ID)
+        return (b.id || 0) - (a.id || 0); // Новые записи сверху
+    });
+    
+    renderExpenseTable(sortedFilteredData, false);
 }
 
 /**
